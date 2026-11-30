@@ -1,0 +1,9 @@
+bin/
+data/
+output/
+*.nsys-rep
+*.sqlite
+*.o
+*.out
+.DS_Store
+__pycache__/
