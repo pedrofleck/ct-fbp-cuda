@@ -16,13 +16,12 @@ NVCCFLAGS := -O3 -Iinclude $(GENCODE)
 
 BIN_DIR := bin
 
-CPU_TARGETS := $(BIN_DIR)/gen_sinogram $(BIN_DIR)/fbp_seq
-# Descomente conforme for criando as versoes CUDA:
-# CUDA_TARGETS := $(BIN_DIR)/fbp_cuda_v1 $(BIN_DIR)/fbp_cuda_v2 $(BIN_DIR)/fbp_cuda_v3 $(BIN_DIR)/fbp_cuda_v4
+CPU_TARGETS  := $(BIN_DIR)/gen_sinogram $(BIN_DIR)/fbp_seq
+CUDA_TARGETS := $(BIN_DIR)/fbp_cuda_v1 $(BIN_DIR)/fbp_cuda_v2 $(BIN_DIR)/fbp_cuda_v3
 
 .PHONY: all cpu cuda clean
 
-all: cpu
+all: cpu cuda
 
 cpu: $(CPU_TARGETS)
 
@@ -37,9 +36,8 @@ $(BIN_DIR)/gen_sinogram: src/gen_sinogram.c include/fbp_common.h | $(BIN_DIR)
 $(BIN_DIR)/fbp_seq: src/fbp_seq.c include/fbp_common.h | $(BIN_DIR)
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS)
 
-# Regra generica para futuras versoes CUDA em src/fbp_cuda_*.cu
 $(BIN_DIR)/fbp_cuda_%: src/fbp_cuda_%.cu include/fbp_common.h | $(BIN_DIR)
 	$(NVCC) $(NVCCFLAGS) $< -o $@
 
 clean:
-	rm -rf $(BIN_DIR) data/*.bin data/*.sino data/*.pgm output/*.bin output/*.pgm
+	rm -rf $(BIN_DIR) data/*.bin data/*.sino data/*.pgm output/*.bin output/*.pgm *.nsys-rep *.sqlite
