@@ -1,8 +1,6 @@
 # Reconstrução de Tomografia Computadorizada (FBP) em CUDA
 
- **INF01008 – Programação Paralela (UFRGS)** 
- **Pedro Henrique Freitas Fleck - 00233700**
- Implementação e análise da paralelização progressiva em **CUDA++** do algoritmo clássico de **Retroprojeção Filtrada (*Filtered Backprojection — FBP*)** para reconstrução de imagens de Tomografia Computadorizada (CT).
+Trabalho da disciplina **INF01008 – Programação Paralela (UFRGS)** que implementa e analisa a paralelização progressiva em **CUDA C/C++** do algoritmo clássico de **Retroprojeção Filtrada (*Filtered Backprojection — FBP*)** para reconstrução de imagens de Tomografia Computadorizada (CT).
 
 ## 1. Algoritmo e Geração de Entradas
 
@@ -28,7 +26,7 @@ ct-fbp-cuda/
 │   ├── run_seq.sh             # Execucao rapida apenas da versao sequencial
 │   └── run_benchmarks.sh      # Compila, gera entradas, executa todas as versoes e valida RMSE
 ├── Makefile                   # Build CPU + CUDA multi-arquitetura (sm_75, sm_80, sm_86, sm_89 + PTX)
-└── README.md                  # Este arquivo
+└── README.md
 ```
 
 ## 3. Versões Implementadas
@@ -43,7 +41,6 @@ ct-fbp-cuda/
 ### Requisitos
 - Linux com `gcc`, `make` e NVIDIA CUDA Toolkit (`nvcc`).
 - *(Opcional)* `nsys` (NVIDIA Nsight Systems) para profiling.
-- Projeto foi testado no Google Colab com GPU L4.
 
 ### Execução completa (compilação + geração de entradas + benchmarks + validação)
 

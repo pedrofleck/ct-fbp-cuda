@@ -4,13 +4,20 @@ NVCC    := nvcc
 CFLAGS  := -O3 -Wall -Wextra -std=c11 -Iinclude
 LDFLAGS := -lm
 
-# Portabilidade CUDA: T4 (sm_75), A100 (sm_80), RTX 3080 (sm_86), L4 (sm_89) + PTX fallback
-GENCODE := \
-	-gencode arch=compute_75,code=sm_75 \
-	-gencode arch=compute_80,code=sm_80 \
-	-gencode arch=compute_86,code=sm_86 \
-	-gencode arch=compute_89,code=sm_89 \
-	-gencode arch=compute_75,code=compute_75
+# Detecta automaticamente a compute capability da GPU local via nvidia-smi.
+# Se compilado em no de login sem GPU, usa multi-arquitetura + PTX fallback.
+# Tambem aceita override manual: make GENCODE="-arch=sm_86"
+DETECTED_SM := $(shell nvidia-smi --query-gpu=compute_cap --format=csv,noheader 2>/dev/null | head -n 1 | tr -d '. ')
+ifneq ($(DETECTED_SM),)
+	GENCODE ?= -gencode arch=compute_$(DETECTED_SM),code=sm_$(DETECTED_SM) \
+	           -gencode arch=compute_$(DETECTED_SM),code=compute_$(DETECTED_SM)
+else
+	GENCODE ?= -gencode arch=compute_75,code=sm_75 \
+	           -gencode arch=compute_80,code=sm_80 \
+	           -gencode arch=compute_86,code=sm_86 \
+	           -gencode arch=compute_89,code=sm_89 \
+	           -gencode arch=compute_75,code=compute_75
+endif
 
 NVCCFLAGS := -O3 -Iinclude $(GENCODE)
 
